@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }) {
     ];
 
     return (
-        <main dir="rtl" lang="ar" className="min-h-[80svh] bg-background pb-24 pt-32 sm:pt-40">
+        <main dir="auto" className="min-h-[80svh] bg-background pb-24 pt-32 sm:pt-40">
             <div className="px-5 mx-auto max-w-7xl sm:px-8">
                 <CatalogBreadcrumbs items={crumbs} label={t('catalog_breadcrumbs')} className="mb-6" />
 

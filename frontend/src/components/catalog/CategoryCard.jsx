@@ -31,7 +31,7 @@ export default function CategoryCard({
     if (variant === 'bento') {
         return (
             <article
-                className={`group relative isolate flex h-full w-full min-h-[13rem] overflow-hidden rounded-theme bg-gradient-to-br from-primary to-accent focus-within:ring-2 focus-within:ring-primary lg:min-h-0 ${className}`}
+                className={`group relative isolate flex h-full w-full min-h-[11rem] overflow-hidden rounded-theme bg-gradient-to-br from-primary to-accent focus-within:ring-2 focus-within:ring-primary lg:min-h-0 ${className}`}
             >
                 {image ? (
                     <Image
@@ -47,23 +47,34 @@ export default function CategoryCard({
                 )}
                 <div
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 bg-black/30 transition duration-500 group-hover:bg-black/70 group-focus-within:bg-black/70 [@media(hover:none)]:bg-black/60"
+                    className="absolute inset-0 -z-10 bg-black/30 transition duration-500 group-hover:bg-black/70 group-focus-within:bg-black/70 [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/80 [@media(hover:none)]:via-black/25 [@media(hover:none)]:to-transparent"
                 />
 
-                <div className="flex flex-col justify-center w-full gap-2 p-5 text-white sm:p-7">
-                    <h3
-                        className={`font-medium leading-snug ${size === 'sm' ? 'text-xl sm:text-2xl' : 'text-xl sm:text-2xl lg:text-3xl'
-                            }`}
-                    >
-                        <Link
-                            href={categoryHref(category)}
-                            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-                        >
-                            {category.name}
-                        </Link>
-                    </h3>
+                {meta && (
+                    <span className="hidden [@media(hover:none)]:inline-flex absolute top-3 start-3 px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-black/40 text-white/95 backdrop-blur-md border border-white/15">
+                        {meta}
+                    </span>
+                )}
 
-                    <div className="grid transition-all duration-500 opacity-0 grid-rows-[0fr] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100">
+                <div className="flex flex-col justify-center w-full gap-2 p-4 text-white sm:p-6 lg:p-7 [@media(hover:none)]:justify-end">
+                    <div className="flex items-center justify-between gap-2">
+                        <h3
+                            className={`font-medium leading-snug ${size === 'sm' ? 'text-base sm:text-xl lg:text-2xl' : 'text-base sm:text-2xl lg:text-3xl'
+                                }`}
+                        >
+                            <Link
+                                href={categoryHref(category)}
+                                className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                            >
+                                {category.name}
+                            </Link>
+                        </h3>
+                        <span className="hidden [@media(hover:none)]:inline-flex shrink-0 items-center justify-center w-7 h-7 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
+                            <Arrow />
+                        </span>
+                    </div>
+
+                    <div className="grid transition-all duration-500 opacity-0 grid-rows-[0fr] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 [@media(hover:none)]:hidden">
                         <div className="flex flex-col items-start gap-2 overflow-hidden">
                             {meta && (
                                 <span className="inline-flex px-3 py-1 text-xs font-semibold rounded-full bg-white/20 backdrop-blur-sm">

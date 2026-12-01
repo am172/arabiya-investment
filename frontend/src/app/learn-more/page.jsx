@@ -50,9 +50,14 @@ function AboutHero({ title, highlight, description, badge }) {
                 <div className="absolute inset-0 bg-background/90" />
             </div>
             <div className="mx-auto text-center max-w-7xl">
-                <h1 className="text-3xl font-black sm:text-5xl lg:text-6xl text-foreground">
-                    {title} <span className="text-primary">{highlight}</span>
-                </h1>
+                <div
+                    role="heading"
+                    aria-level={1}
+                    className="flex flex-wrap justify-center gap-x-[0.3em] text-3xl font-black sm:text-5xl lg:text-6xl text-foreground"
+                >
+                    {title && <div>{title}</div>}
+                    {highlight && <div className="text-primary">{highlight}</div>}
+                </div>
 
                 {description && (
                     <p className="max-w-2xl mx-auto mt-3 text-sm text-muted-foreground sm:text-base">

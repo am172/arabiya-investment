@@ -18,6 +18,9 @@ if (typeof window !== 'undefined' && typeof Node === 'function' && Node.prototyp
 
 const STORAGE_KEY = 'site-lang';
 
+const FIRST_LOAD_DELAY = 1200;
+const STEP_DELAY = 1800;
+
 const LANGUAGES = [
     { code: 'ar', label: 'العربية', short: 'AR' },
     { code: 'en', label: 'English', short: 'EN' }
@@ -57,16 +60,60 @@ function applyPageDirection(targetLang) {
     document.documentElement.lang = targetLang;
 }
 
+function runArabicCleanup(settleDelay) {
+    const timers = [];
+    let cancelled = false;
+    let tries = 0;
+
+    const later = (fn, ms) => {
+        timers.push(setTimeout(fn, ms));
+    };
+
+    const start = () => {
+        later(() => {
+            if (cancelled) return;
+            window.doGTranslate('auto|en');
+            later(() => {
+                if (cancelled) return;
+                window.doGTranslate('auto|ar');
+            }, STEP_DELAY);
+        }, settleDelay);
+    };
+
+    const waitForWidget = () => {
+        if (cancelled) return;
+        tries += 1;
+
+        const fnReady = typeof window.doGTranslate === 'function';
+        const comboReady = !!document.querySelector('.goog-te-combo');
+
+        if (fnReady && (comboReady || tries > 25)) {
+            start();
+            return;
+        }
+        if (tries > 80) return;
+        later(waitForWidget, 150);
+    };
+
+    waitForWidget();
+
+    return () => {
+        cancelled = true;
+        timers.forEach(clearTimeout);
+    };
+}
+
 export default function LanguageSwitcher({ className = '' }) {
     const [lang, setLang] = useState('ar');
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef(null);
+    const cancelCleanupRef = useRef(null);
 
     useEffect(() => {
         const initialLang = readStoredLang();
         setLang(initialLang);
         applyPageDirection(initialLang);
-        writeTranslateCookie(initialLang === 'en' ? '/ar/en' : '');
+        writeTranslateCookie(`/auto/${initialLang}`);
 
         if (!document.getElementById('gt-hidden-wrapper')) {
             const wrapper = document.createElement('div');
@@ -78,7 +125,7 @@ export default function LanguageSwitcher({ className = '' }) {
 
         if (!document.getElementById('gtranslate-script')) {
             window.gtranslateSettings = {
-                default_language: 'ar',
+                default_language: 'auto',
                 languages: ['ar', 'en'],
                 wrapper_selector: '#gt-hidden-wrapper',
                 detect_browser_language: false,
@@ -90,6 +137,15 @@ export default function LanguageSwitcher({ className = '' }) {
             script.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
             script.async = true;
             document.body.appendChild(script);
+        }
+
+        if (initialLang === 'ar') {
+            const cancel = runArabicCleanup(FIRST_LOAD_DELAY);
+            cancelCleanupRef.current = cancel;
+            return () => {
+                cancel();
+                cancelCleanupRef.current = null;
+            };
         }
     }, []);
 
@@ -115,7 +171,9 @@ export default function LanguageSwitcher({ className = '' }) {
         setOpen(false);
         if (targetLang === lang) return;
 
-        const pair = `ar|${targetLang}`;
+        if (cancelCleanupRef.current) cancelCleanupRef.current();
+
+        const pair = `auto|${targetLang}`;
         setLang(targetLang);
         storeLang(targetLang);
         applyPageDirection(targetLang);
@@ -123,7 +181,7 @@ export default function LanguageSwitcher({ className = '' }) {
         if (typeof window.doGTranslate === 'function') {
             window.doGTranslate(pair);
         } else {
-            writeTranslateCookie(targetLang === 'en' ? '/ar/en' : '');
+            writeTranslateCookie(`/auto/${targetLang}`);
             window.location.reload();
         }
     };

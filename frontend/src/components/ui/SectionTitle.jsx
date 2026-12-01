@@ -14,6 +14,7 @@ export default function SectionTitle({
 }) {
     const t = useT();
     const alignment = align === 'center' ? 'mx-auto items-center text-center' : 'items-start text-start';
+    const justify = align === 'center' ? 'justify-center' : 'justify-start';
 
     return (
         <Reveal className={`flex max-w-2xl flex-col ${alignment} ${className} ${arabic.variable} font-arabic`} dir="rtl">
@@ -23,17 +24,18 @@ export default function SectionTitle({
                     {eyebrow}
                 </span>
             )}
-            <h2 className="text-3xl font-extrabold ![line-height:1.3] sm:![line-height:1.3] transition-colors text-foreground sm:text-4xl lg:text-5xl">
-                {title}
+            <div
+                role="heading"
+                aria-level={2}
+                className={`flex flex-wrap ${justify} gap-x-[0.3em] text-3xl font-extrabold ![line-height:1.3] sm:![line-height:1.3] transition-colors text-foreground sm:text-4xl lg:text-5xl`}
+            >
+                {title && <div>{title}</div>}
                 {highlight && (
-                    <>
-                        {' '}
-                        <span className="text-transparent bg-gradient-to-l from-primary via-accent to-primary bg-clip-text dark:from-secondary dark:via-white dark:to-accent">
-                            {highlight}
-                        </span>
-                    </>
+                    <div className="text-transparent bg-gradient-to-l from-primary via-accent to-primary bg-clip-text dark:from-secondary dark:via-white dark:to-accent">
+                        {highlight}
+                    </div>
                 )}
-            </h2>
+            </div>
             {description && (
                 <p className="mt-4 text-base leading-relaxed transition-colors text-muted-foreground sm:text-lg">
                     {description}

@@ -30,6 +30,8 @@ const slotStyle = (slot) => ({
 const slotClass =
     'lg:absolute lg:start-[var(--s)] lg:top-[var(--t)] lg:w-[var(--w)] lg:h-[var(--h)]';
 
+const cardClass = 'h-full min-h-0';
+
 const headingClass =
     'flex flex-col justify-center [&>*]:!mb-0 [&>*]:!mt-0 [&_h1]:!text-[clamp(1.5rem,3.1cqw,2.4rem)] [&_h2]:!text-[clamp(1.5rem,3.1cqw,2.4rem)] [&_h3]:!text-[clamp(1.5rem,3.1cqw,2.4rem)] [&_h1]:!leading-tight [&_h2]:!leading-tight [&_h3]:!leading-tight [&_p]:!mt-2 [&_p]:!text-[clamp(0.75rem,1.15cqw,0.95rem)] [&_p]:!leading-relaxed [&_p]:line-clamp-3';
 
@@ -77,24 +79,43 @@ export default async function CategoriesSection({ categories, variant = 'grid' }
                             const full = chunk.length === (blockIndex === 0 ? FIRST_BLOCK : NEXT_BLOCK);
 
                             if (!full) {
+                                const count = chunk.length;
+                                const gridCols =
+                                    count === 1
+                                        ? 'grid-cols-1'
+                                        : count === 2 || count === 4
+                                            ? 'grid-cols-1 sm:grid-cols-2'
+                                            : count === 3
+                                                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                                                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-6';
+
                                 return (
-                                    <div key={blockIndex} className="flex flex-wrap justify-center gap-4">
-                                        {chunk.map((category, index) => (
-                                            <div
-                                                key={category._id}
-                                                className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
-                                            >
-                                                <Reveal delay={index * 0.08} className="h-full">
-                                                    <CategoryCard
-                                                        category={category}
-                                                        labels={labels}
-                                                        meta={metaOf(category)}
-                                                        variant="bento"
-                                                        className="h-64"
-                                                    />
-                                                </Reveal>
-                                            </div>
-                                        ))}
+                                    <div key={blockIndex} className={`grid gap-3.5 sm:gap-4 lg:gap-5 ${gridCols}`}>
+                                        {chunk.map((category, index) => {
+                                            const spanClass =
+                                                count === 5
+                                                    ? index < 3
+                                                        ? 'lg:col-span-2'
+                                                        : 'lg:col-span-3'
+                                                    : '';
+
+                                            return (
+                                                <div
+                                                    key={category._id}
+                                                    className={`h-48 sm:h-56 lg:h-72 ${spanClass}`}
+                                                >
+                                                    <Reveal delay={index * 0.08} className="h-full">
+                                                        <CategoryCard
+                                                            category={category}
+                                                            labels={labels}
+                                                            meta={metaOf(category)}
+                                                            variant="bento"
+                                                            className={cardClass}
+                                                        />
+                                                    </Reveal>
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 );
                             }
@@ -102,7 +123,7 @@ export default async function CategoriesSection({ categories, variant = 'grid' }
                             return (
                                 <div
                                     key={blockIndex}
-                                    className="relative grid grid-cols-2 gap-3 [container-type:inline-size] lg:block lg:aspect-[516/348] lg:gap-0"
+                                    className="relative grid grid-cols-2 gap-3.5 sm:gap-4 [container-type:inline-size] lg:block lg:aspect-[516/348] lg:gap-0"
                                 >
                                     {blockIndex === 0 && (
                                         <div
@@ -118,7 +139,7 @@ export default async function CategoriesSection({ categories, variant = 'grid' }
                                             <div
                                                 key={category._id}
                                                 style={slotStyle(slot)}
-                                                className={`${index === 0 ? 'col-span-2' : ''} ${slotClass}`}
+                                                className={`${index === 0 ? 'col-span-2 h-52 sm:h-64' : 'h-44 sm:h-52'} ${slotClass}`}
                                             >
                                                 <Reveal delay={(index % 3) * 0.08} className="h-full">
                                                     <CategoryCard
@@ -127,7 +148,7 @@ export default async function CategoriesSection({ categories, variant = 'grid' }
                                                         meta={metaOf(category)}
                                                         variant="bento"
                                                         size={slot.size}
-                                                        className="h-full"
+                                                        className={cardClass}
                                                     />
                                                 </Reveal>
                                             </div>

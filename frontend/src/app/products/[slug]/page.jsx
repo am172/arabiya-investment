@@ -88,7 +88,7 @@ export default async function ProductPage({ params }) {
     };
 
     return (
-        <main dir="rtl" lang="ar" className="min-h-[80svh] bg-background pb-24 pt-32 sm:pt-40">
+        <main dir="auto" className="min-h-[80svh] bg-background pb-24 pt-32 sm:pt-40">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
