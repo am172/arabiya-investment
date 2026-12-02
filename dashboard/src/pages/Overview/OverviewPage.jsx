@@ -84,15 +84,15 @@ export default function OverviewPage() {
         description="Here is what is happening on your website."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {cards.map(({ label, value, sub, icon: Icon, to, tone }) => (
-          <Link key={label} to={to} className="p-5 transition card hover:shadow-md">
-            <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
-              <Icon size={22} />
+          <Link key={label} to={to} className="p-3.5 transition card hover:shadow-md sm:p-5">
+            <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl sm:mb-4 sm:h-11 sm:w-11 ${tone}`}>
+              <Icon size={20} />
             </div>
-            <p className="text-3xl font-bold text-slate-900">{formatNumber(value)}</p>
-            <p className="mt-1 text-sm font-medium text-slate-700">{t(label)}</p>
-            <p className="text-xs text-slate-500">{sub}</p>
+            <p className="text-2xl font-bold text-slate-900 sm:text-3xl">{formatNumber(value)}</p>
+            <p className="mt-1 text-sm font-medium truncate text-slate-700">{t(label)}</p>
+            <p className="text-xs text-slate-500 line-clamp-2">{sub}</p>
           </Link>
         ))}
       </div>

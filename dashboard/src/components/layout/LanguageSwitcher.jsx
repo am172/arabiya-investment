@@ -15,7 +15,8 @@ if (typeof window !== 'undefined' && typeof Node === 'function' && Node.prototyp
 }
 
 const STORAGE_KEY = 'dashboard-lang';
-const DEFAULT_LANG = 'ar';
+const SOURCE_LANG = 'ar'; // اللغة الأصلية للموقع (ثابتة ومش بتتترجم)
+const DEFAULT_LANG = SOURCE_LANG;
 
 const LANGUAGES = [
     { code: 'ar', label: 'العربية', short: 'AR', dir: 'rtl' },
@@ -24,6 +25,7 @@ const LANGUAGES = [
 ];
 
 const LANG_CODES = LANGUAGES.map((l) => l.code);
+const TARGET_CODES = LANG_CODES.filter((c) => c !== SOURCE_LANG);
 
 function readStoredLang() {
     try {
@@ -42,23 +44,51 @@ function storeLang(targetLang) {
     }
 }
 
-function writeTranslateCookie(value) {
+function clearTranslateCookie() {
     const host = window.location.hostname;
-    if (value) {
-        document.cookie = `googtrans=${value}; path=/`;
-        document.cookie = `googtrans=${value}; path=/; domain=${host}`;
-        return;
-    }
     const expired = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
     document.cookie = `googtrans=; path=/; ${expired}`;
     document.cookie = `googtrans=; path=/; domain=${host}; ${expired}`;
     document.cookie = `googtrans=; path=/; domain=.${host}; ${expired}`;
 }
 
+function setTranslateCookie(targetLang) {
+    const host = window.location.hostname;
+    const value = `/${SOURCE_LANG}/${targetLang}`;
+    document.cookie = `googtrans=${value}; path=/`;
+    document.cookie = `googtrans=${value}; path=/; domain=${host}`;
+}
+
 function applyPageDirection(targetLang) {
     const item = LANGUAGES.find((l) => l.code === targetLang) || LANGUAGES[0];
     document.documentElement.dir = item.dir;
     document.documentElement.lang = targetLang;
+}
+
+function loadGoogleTranslate() {
+    if (!document.getElementById('gt-hidden-wrapper')) {
+        const wrapper = document.createElement('div');
+        wrapper.id = 'gt-hidden-wrapper';
+        wrapper.style.display = 'none';
+        wrapper.setAttribute('translate', 'no');
+        document.body.appendChild(wrapper);
+    }
+
+    if (!document.getElementById('gtranslate-script')) {
+        window.gtranslateSettings = {
+            default_language: SOURCE_LANG, // المصدر عربي مش auto
+            languages: TARGET_CODES, // اللغات الهدف بس (من غير العربي)
+            wrapper_selector: '#gt-hidden-wrapper',
+            detect_browser_language: false,
+            auto_switch: false
+        };
+
+        const script = document.createElement('script');
+        script.id = 'gtranslate-script';
+        script.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
+        script.async = true;
+        document.body.appendChild(script);
+    }
 }
 
 export default function LanguageSwitcher({ className = '' }) {
@@ -70,33 +100,15 @@ export default function LanguageSwitcher({ className = '' }) {
         const initialLang = readStoredLang();
         setLang(initialLang);
         applyPageDirection(initialLang);
-        writeTranslateCookie(`/auto/${initialLang}`);
 
-        if (!document.getElementById('gt-hidden-wrapper')) {
-            const wrapper = document.createElement('div');
-            wrapper.id = 'gt-hidden-wrapper';
-            wrapper.style.display = 'none';
-            wrapper.setAttribute('translate', 'no');
-            document.body.appendChild(wrapper);
+        // عربي = الأصل: مفيش ترجمة ولا سكريبت ولا كوكي
+        if (initialLang === SOURCE_LANG) {
+            clearTranslateCookie();
+            return;
         }
 
-        if (!document.getElementById('gtranslate-script')) {
-            window.gtranslateSettings = {
-                default_language: 'auto',
-                languages: LANG_CODES,
-                wrapper_selector: '#gt-hidden-wrapper',
-                detect_browser_language: false,
-                auto_switch: false
-            };
-
-            const script = document.createElement('script');
-            script.id = 'gtranslate-script';
-            script.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
-            script.async = true;
-            document.body.appendChild(script);
-        }
-
-        if (initialLang === DEFAULT_LANG) return;
+        setTranslateCookie(initialLang);
+        loadGoogleTranslate();
 
         let tries = 0;
         const timer = setInterval(() => {
@@ -107,7 +119,7 @@ export default function LanguageSwitcher({ className = '' }) {
 
             if (ready) {
                 clearInterval(timer);
-                window.doGTranslate(`auto|${initialLang}`);
+                window.doGTranslate(`${SOURCE_LANG}|${initialLang}`);
             } else if (tries > 40) {
                 clearInterval(timer);
             }
@@ -142,10 +154,20 @@ export default function LanguageSwitcher({ className = '' }) {
         storeLang(targetLang);
         applyPageDirection(targetLang);
 
+        // الرجوع للعربي: امسح الترجمة وحمّل الصفحة الأصلية كما هي
+        if (targetLang === SOURCE_LANG) {
+            clearTranslateCookie();
+            window.location.reload();
+            return;
+        }
+
+        // من عربي أو من لغة تانية لـ لغة مترجمة
+        setTranslateCookie(targetLang);
+
         if (typeof window.doGTranslate === 'function') {
-            window.doGTranslate(`auto|${targetLang}`);
+            window.doGTranslate(`${SOURCE_LANG}|${targetLang}`);
         } else {
-            writeTranslateCookie(`/auto/${targetLang}`);
+            // السكريبت لسه متحملش (كنا على عربي) → reload هيحمله بالكوكي الجديد
             window.location.reload();
         }
     };

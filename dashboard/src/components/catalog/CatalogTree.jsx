@@ -41,11 +41,10 @@ export function Thumb({ node }) {
         />
     ) : (
         <span
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-                node.kind === 'category'
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${node.kind === 'category'
                     ? 'border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
                     : 'border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-            }`}
+                }`}
         >
             <Icon size={18} />
         </span>
@@ -56,11 +55,10 @@ export function KindChip({ kind }) {
     const Icon = kind === 'category' ? Folder : Package;
     return (
         <span
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                kind === 'category'
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${kind === 'category'
                     ? 'border border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
                     : 'border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-            }`}
+                }`}
         >
             <Icon size={11} />
             {t(kind === 'category' ? 'Category' : 'Product')}
@@ -122,19 +120,17 @@ function RowMenu({ items, onSelect, onOpenChange }) {
                                         changeOpen(false);
                                         onSelect(item.id);
                                     }}
-                                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm transition hover:bg-slate-100 dark:hover:bg-zinc-800 ${
-                                        item.danger
+                                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm transition hover:bg-slate-100 dark:hover:bg-zinc-800 ${item.danger
                                             ? 'font-medium text-rose-600 dark:text-rose-400'
                                             : 'text-slate-700 dark:text-zinc-100'
-                                    }`}
+                                        }`}
                                 >
                                     <Icon
                                         size={15}
-                                        className={`shrink-0 ${
-                                            item.danger
+                                        className={`shrink-0 ${item.danger
                                                 ? 'text-rose-500 dark:text-rose-400'
                                                 : 'text-slate-400 dark:text-zinc-400'
-                                        }`}
+                                            }`}
                                     />
                                     <span className="truncate">{t(item.label)}</span>
                                 </button>
@@ -259,9 +255,9 @@ export default function CatalogTree({
         ).map((item) =>
             item.id === 'toggleRequests'
                 ? {
-                      ...item,
-                      label: node.allowOrderRequest ? 'Disable requests' : 'Enable requests'
-                  }
+                    ...item,
+                    label: node.allowOrderRequest ? 'Disable requests' : 'Enable requests'
+                }
                 : item
         );
 
@@ -273,8 +269,8 @@ export default function CatalogTree({
         const firstColTitle = isCategoriesOnly
             ? 'القسم'
             : isProductsOnly
-              ? 'المنتج'
-              : 'العنصر';
+                ? 'المنتج'
+                : 'العنصر';
 
         const parentColTitle = isCategoriesOnly ? 'القسم الأب' : 'القسم التابع له';
 
@@ -314,15 +310,13 @@ export default function CatalogTree({
                                 return (
                                     <tr
                                         key={node._id}
-                                        className={`transition-colors ${
-                                            isMenuOpen ? 'relative z-40' : 'relative z-0'
-                                        } ${
-                                            selected.has(node._id)
+                                        className={`transition-colors ${isMenuOpen ? 'relative z-40' : 'relative z-0'
+                                            } ${selected.has(node._id)
                                                 ? 'bg-primary/5'
                                                 : node.isActive
-                                                  ? 'hover:bg-foreground/[0.02]'
-                                                  : 'bg-background/40'
-                                        }`}
+                                                    ? 'hover:bg-foreground/[0.02]'
+                                                    : 'bg-background/40'
+                                            }`}
                                     >
                                         <td className="px-4 py-3 text-center">
                                             <input
@@ -394,11 +388,10 @@ export default function CatalogTree({
                                             ) : (
                                                 <div className="flex flex-wrap items-center gap-2 text-xs">
                                                     <span
-                                                        className={`rounded-lg border px-2.5 py-1 font-medium ${
-                                                            node.allowOrderRequest
+                                                        className={`rounded-lg border px-2.5 py-1 font-medium ${node.allowOrderRequest
                                                                 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                                                                 : 'border-border bg-background text-muted'
-                                                        }`}
+                                                            }`}
                                                     >
                                                         {node.allowOrderRequest
                                                             ? 'الطلبات مفعلة'
@@ -417,11 +410,10 @@ export default function CatalogTree({
                                             <div className="inline-flex justify-center">
                                                 <button
                                                     type="button"
-                                                    className={`icon-btn flex h-8 w-8 items-center justify-center rounded-lg transition ${
-                                                        node.isFeatured
+                                                    className={`icon-btn flex h-8 w-8 items-center justify-center rounded-lg transition ${node.isFeatured
                                                             ? 'bg-amber-500/15 text-amber-500'
                                                             : 'text-muted hover:bg-foreground/5 hover:text-amber-500'
-                                                    }`}
+                                                        }`}
                                                     title={
                                                         node.isFeatured
                                                             ? t('Featured on the homepage')
@@ -495,7 +487,7 @@ export default function CatalogTree({
         <ul
             className={
                 depth > 0
-                    ? 'relative ms-8 mt-2 space-y-2 border-s-2 border-border ps-6'
+                    ? 'relative ms-4 mt-2 space-y-2 border-s-2 border-border ps-3 sm:ms-8 sm:ps-6'
                     : 'space-y-2'
             }
         >
@@ -512,12 +504,12 @@ export default function CatalogTree({
                 const counts =
                     node.kind === 'category'
                         ? t('{products} products · {items} items', {
-                              products: node.productCount,
-                              items: node.childrenCount
-                          })
+                            products: node.productCount,
+                            items: node.childrenCount
+                        })
                         : node.childrenCount > 0
-                          ? t('{n} sub-items', { n: node.childrenCount })
-                          : '';
+                            ? t('{n} sub-items', { n: node.childrenCount })
+                            : '';
 
                 return (
                     <li
@@ -527,7 +519,7 @@ export default function CatalogTree({
                         {depth > 0 && (
                             <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute -start-6 top-7 h-0.5 w-6 bg-border"
+                                className="pointer-events-none absolute -start-3 top-7 h-0.5 w-3 bg-border sm:-start-6 sm:w-6"
                             />
                         )}
 
@@ -561,15 +553,12 @@ export default function CatalogTree({
                                 if (dragId && !blocked) onMoveNode(dragId, row, zone);
                             }}
                             onDragEnd={reset}
-                            className={`relative flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 transition ${
-                                isDragging ? 'opacity-40' : ''
-                            } ${
-                                isOver && over.zone === 'inside'
+                            className={`relative flex flex-wrap items-center gap-x-3 gap-y-2.5 rounded-2xl border px-3.5 py-2.5 transition sm:flex-nowrap ${isDragging ? 'opacity-40' : ''
+                                } ${isOver && over.zone === 'inside'
                                     ? 'border-primary bg-primary/10 ring-2 ring-primary/20'
-                                    : `border-border hover:border-primary/40 ${
-                                          node.isActive ? 'bg-surface' : 'bg-background/70'
-                                      }`
-                            }`}
+                                    : `border-border hover:border-primary/40 ${node.isActive ? 'bg-surface' : 'bg-background/70'
+                                    }`
+                                }`}
                         >
                             {isOver && over.zone === 'before' && (
                                 <span
@@ -609,9 +598,8 @@ export default function CatalogTree({
                                         >
                                             <ChevronDown
                                                 size={15}
-                                                className={`transition-transform duration-200 ${
-                                                    isOpen ? '' : '-rotate-90 rtl:rotate-90'
-                                                }`}
+                                                className={`transition-transform duration-200 ${isOpen ? '' : '-rotate-90 rtl:rotate-90'
+                                                    }`}
                                             />
                                         </button>
                                     ) : (
@@ -621,7 +609,7 @@ export default function CatalogTree({
 
                             <Thumb node={node} />
 
-                            <div className="min-w-0 flex-1">
+                            <div className="min-w-0 flex-1 basis-0">
                                 <div className="flex items-center gap-2">
                                     <Link
                                         to={withId(ROUTES.CATALOG_EDIT, node._id)}
@@ -630,14 +618,14 @@ export default function CatalogTree({
                                         {node.name}
                                     </Link>
                                     {!node.isActive && (
-                                        <span className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-semibold text-muted">
+                                        <span className="shrink-0 rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-semibold text-muted">
                                             {t('Draft')}
                                         </span>
                                     )}
                                 </div>
                                 <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted">
                                     <KindChip kind={node.kind} />
-                                    {counts && <span>{counts}</span>}
+                                    {counts && <span className="whitespace-nowrap">{counts}</span>}
                                     {depth > 0 && parent && (
                                         <span className="truncate text-[11px] text-muted">
                                             {parent.name}
@@ -646,14 +634,13 @@ export default function CatalogTree({
                                 </div>
                             </div>
 
-                            <div className="ms-auto flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2 py-1">
+                            <div className="flex w-full shrink-0 items-center justify-between gap-1.5 rounded-xl border border-border bg-background/60 px-2 py-1 sm:ms-auto sm:w-auto sm:justify-start">
                                 <button
                                     type="button"
-                                    className={`icon-btn flex h-8 w-8 items-center justify-center rounded-lg transition ${
-                                        node.isFeatured
+                                    className={`icon-btn flex h-8 w-8 items-center justify-center rounded-lg transition ${node.isFeatured
                                             ? 'bg-amber-500/15 text-amber-500'
                                             : 'text-muted hover:bg-foreground/5 hover:text-amber-500'
-                                    }`}
+                                        }`}
                                     title={
                                         node.isFeatured
                                             ? t('Featured on the homepage')
